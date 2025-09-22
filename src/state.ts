@@ -19,9 +19,9 @@ export function fileReducer(
   left: Record<string, string> | null | undefined,
   right: Record<string, string> | null | undefined,
 ): Record<string, string> {
-  if (left == null) {
+  if (!left) {
     return right || {};
-  } else if (right == null) {
+  } else if (!right) {
     return left;
   } else {
     return { ...left, ...right };
@@ -36,7 +36,7 @@ export function todoReducer(
   left: Todo[] | null | undefined,
   right: Todo[] | null | undefined,
 ): Todo[] {
-  if (right != null) {
+  if (!!right) {
     return right;
   }
   return left || [];
